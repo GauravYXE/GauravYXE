@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Linux Server Monitoring every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=1min
+Unit=linux-monitor.service
+
+[Install]
+WantedBy=timers.target
