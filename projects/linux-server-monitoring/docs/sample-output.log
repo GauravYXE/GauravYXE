@@ -1,0 +1,6 @@
+[2026-12-11 08:00:00 UTC] Monitoring started (host=ubuntu-lab)
+CPU load: 1m=0.32, cores=2, normalized_load=16%
+Memory: 805306368/2147483648 bytes used (37%)
+Disk: mount=/ used=42%
+Status: OK - no thresholds exceeded
+Monitoring completed.
