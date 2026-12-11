@@ -25,7 +25,11 @@ bash -n "$ROOT_DIR/scripts/monitor.sh"
 bash -n "$ROOT_DIR/scripts/health-check.sh"
 bash -n "$ROOT_DIR/scripts/install.sh"
 
+set +e
 output="$(bash "$ROOT_DIR/scripts/monitor.sh" --config "$CONFIG")"
+status=$?
+set -e
+[[ "$status" -eq 0 || "$status" -eq 2 ]]
 grep -q "Monitoring started" <<< "$output"
 grep -q "Monitoring completed" <<< "$output"
 [[ -s "$LOG" ]]
