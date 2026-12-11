@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux Server Monitoring Check
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/linux-server-monitor/scripts/monitor.sh --config /opt/linux-server-monitor/config/monitor.conf
+User=root
+Group=root
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/log/linux-server-monitor
